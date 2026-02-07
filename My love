@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nasza strona ❤️</title>
+  <style>
+    :root{
+      --bg1:#0f0c29;
+      --bg2:#302b63;
+      --bg3:#24243e;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.12);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.7);
+      --accent: #ff5da2;
+      --accent2:#ffd1e3;
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(255,93,162,.18), transparent 60%),
+                  radial-gradient(1200px 700px at 80% 90%, rgba(255,209,227,.16), transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    }
+    a{color:inherit}
+    .wrap{
+      width:min(1100px, 92vw);
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    /* Password gate */
+    .gate{
+      position:fixed;
+      inset:0;
+      display:grid;
+      place-items:center;
+      background: radial-gradient(900px 600px at 30% 30%, rgba(255,93,162,.22), transparent 60%),
+                  linear-gradient(135deg, rgba(0,0,0,.55), rgba(0,0,0,.65));
+      backdrop-filter: blur(10px);
+      z-index: 999;
+      padding: 22px;
+    }
+    .gateCard{
+      width:min(520px, 96vw);
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,93,162,.16);
+      border: 1px solid rgba(255,93,162,.22);
+      color: var(--accent2);
+      font-size: 13px;
+      letter-spacing:.2px;
+    }
+    .gate h1{
+      margin:14px 0 6px;
+      font-size: 28px;
+      line-height:1.15;
+    }
+    .gate p{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height:1.5;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    input[type="password"]{
+      flex:1 1 260px;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+      font-size: 15px;
+    }
+    input[type="password"]:focus{
+      border-color: rgba(255,93,162,.55);
+      box-shadow: 0 0 0 4px rgba(255,93,162,.16);
+    }
+    button{
+      flex: 0 0 auto;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,93,162,.55);
+      background: linear-gradient(135deg, rgba(255,93,162,.95), rgba(255,154,196,.85));
+      color: #140611;
+      font-weight: 700;
+      cursor:pointer;
+      transition: transform .08s ease, filter .2s ease;
+    }
+    button:hover{ filter: brightness(1.05); }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .error{
+      margin-top:10px;
+      color: #ffd1e3;
+      background: rgba(255,93,162,.12);
+      border: 1px solid rgba(255,93,162,.22);
+      padding: 10px 12px;
+      border-radius: 14px;
+      display:none;
+      font-size: 14px;
+    }
+
+    /* Main content */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap: 18px;
+      flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .title h2{
+      margin:0;
+      font-size: 34px;
+      line-height:1.05;
+      letter-spacing:.2px;
+    }
+    .title .sub{
+      margin:10px 0 0;
+      color: var(--muted);
+      line-height:1.6;
+      max-width: 64ch;
+    }
+    .pill{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      color: var(--muted);
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    .pill strong{color: var(--text); font-weight:700}
+
+    .grid{
+      display:grid;
+      gap: 16px;
+      margin-top: 18px;
+      grid-template-columns: 1.3fr .7fr;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns: 1fr;}
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .card h3{
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .muted{color:var(--muted)}
+    .counter{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px){
+      .counter{grid-template-columns: repeat(2, 1fr);}
+    }
+    .kpi{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 14px;
+      text-align:center;
+    }
+    .kpi .num{
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing:.3px;
+    }
+    .kpi .label{
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .heart{
+      display:inline-block;
+      transform: translateY(1px);
+      color: var(--accent2);
+      filter: drop-shadow(0 10px 20px rgba(255,93,162,.25));
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px){
+      .gallery{grid-template-columns: repeat(2, 1fr);}
+    }
+    .ph{
+      position:relative;
+      overflow:hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      aspect-ratio: 4 / 5;
+    }
+    .ph img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform: scale(1.02);
+      transition: transform .25s ease;
+    }
+    .ph:hover img{ transform: scale(1.08); }
+    .cap{
+      position:absolute;
+      left:10px; right:10px; bottom:10px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.14);
+      backdrop-filter: blur(8px);
+      color: rgba(255,255,255,.92);
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .item{
+      padding: 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+    }
+    .item .t{
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    footer{
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align:center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Gate -->
+  <div class="gate" id="gate">
+    <div class="gateCard">
+      <div class="badge">🔒 Dostęp chroniony hasłem</div>
+      <h1>Wejście na naszą stronę <span class="heart">❤️</span></h1>
+      <p>Wpisz datę naszej rocznicy w formacie <strong>DD.MM.RRRR</strong>.</p>
+
+      <div class="row">
+        <input id="pass" type="password" inputmode="numeric" placeholder="np. 31.01.2021" autocomplete="off" />
+        <button id="enterBtn">Wejdź</button>
+      </div>
+
+      <div class="error" id="err">Niepoprawne hasło. Spróbuj jeszcze raz 🙂</div>
+      <p class="muted" style="margin-top:14px;font-size:12px">
+        (Tip: jeśli chcesz, możesz zmienić hasło w kodzie w stałej <code>ANNIVERSARY_PASSWORD</code>.)
+      </p>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="wrap" id="content" style="display:none">
+    <header>
+      <div class="title">
+        <h2>My <span class="heart">❤️</span></h2>
+        <p class="sub">Mała, prywatna strona tylko dla nas — zdjęcia, wspomnienia i licznik od <strong>31.01.2021</strong>.</p>
+      </div>
+      <div class="pill">
+        Rocznica: <strong>31.01.2021</strong>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h3>⏳ Ile jesteśmy razem?</h3>
+        <div class="muted">Liczę czas od naszej rocznicy — aktualizuje się na żywo.</div>
+
+        <div class="counter" id="counter">
+          <div class="kpi"><div class="num" id="years">—</div><div class="label">lat</div></div>
+          <div class="kpi"><div class="num" id="months">—</div><div class="label">miesięcy</div></div>
+          <div class="kpi"><div class="num" id="days">—</div><div class="label">dni</div></div>
+          <div class="kpi"><div class="num" id="hours">—</div><div class="label">godzin</div></div>
+          <div class="kpi"><div class="num" id="minutes">—</div><div class="label">minut</div></div>
+          <div class="kpi"><div class="num" id="seconds">—</div><div class="label">sekund</div></div>
+        </div>
+      </section>
+
+      <aside class="card">
+        <h3>💌 Dla Ciebie</h3>
+        <p class="muted" style="margin:0">
+          <!-- Podmień tekst na swój -->
+          Kocham Cię. Dziękuję za wszystko — za codzienność, śmiech, wsparcie i te nasze małe rzeczy.
+          Chcę jeszcze więcej wspólnych dni. ❤️
+        </p>
+
+        <div class="list">
+          <div class="item">
+            <div class="t">✨ Nasze “pierwsze”</div>
+            <div class="muted">Tu możesz wpisać: pierwsza randka, pierwszy wyjazd, pierwszy wspólny film…</div>
+          </div>
+          <div class="item">
+            <div class="t">📍 Ulubione miejsce</div>
+            <div class="muted">Wpisz nazwę miejsca / miasta / kawiarni, które jest “nasze”.</div>
+          </div>
+          <div class="item">
+            <div class="t">🎯 Plan</div>
+            <div class="muted">Np. wspólna podróż, koncert, weekendowy wypad.</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card" style="margin-top:16px">
+      <h3>📸 Nasze zdjęcia</h3>
+      <div class="muted">Podmień linki do zdjęć w tablicy <code>PHOTOS</code> w JS na dole pliku.</div>
+
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <footer>
+      Zrobione z ❤️ • prywatna strona (działa lokalnie, bez serwera)
+    </footer>
+  </div>
+
+  <script>
+    // ====== USTAWIENIA ======
+    const ANNIVERSARY_PASSWORD = "31.01.2021";
+
+    // Data rocznicy: 31.01.2021 00:00:00 (lokalny czas)
+    const ANNIVERSARY_DATE = new Date(2021, 0, 31, 0, 0, 0);
+
+    // Dodaj tu swoje zdjęcia:
+    // - możesz dać linki (np. z Google Photos/Drive z bezpośrednim podglądem) albo lokalne pliki
+    // - dla lokalnych: wrzuć zdjęcia do folderu obok index.html np. /img i podaj ścieżkę: "img/01.jpg"
+    const PHOTOS = [
+      { src: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1200&q=80", caption: "Nasze wspomnienie #1" },
+      { src: "https://images.unsplash.com/photo-1520975916090-3105956dac38?auto=format&fit=crop&w=1200&q=80", caption: "Nasze wspomnienie #2" },
+      { src: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=80", caption: "Nasze wspomnienie #3" },
+      { src: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80", caption: "Nasze wspomnienie #4" },
+      { src: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1200&q=80", caption: "Nasze wspomnienie #5" },
+      { src: "https://images.unsplash.com/photo-1524503033411-f7a2d1f6f7a3?auto=format&fit=crop&w=1200&q=80", caption: "Nasze wspomnienie #6" },
+    ];
+
+    // ====== PASSWORD GATE ======
+    const gate = document.getElementById("gate");
+    const content = document.getElementById("content");
+    const passInput = document.getElementById("pass");
+    const err = document.getElementById("err");
+    const enterBtn = document.getElementById("enterBtn");
+
+    // Zapamiętanie odblokowania na urządzeniu (opcjonalnie)
+    const UNLOCK_KEY = "love_page_unlocked_v1";
+
+    function unlock() {
+      gate.style.display = "none";
+      content.style.display = "block";
+      localStorage.setItem(UNLOCK_KEY, "1");
+      startCounter();
+      renderGallery();
+    }
+
+    function checkPassword() {
+      const value = (passInput.value || "").trim();
+      if (value === ANNIVERSARY_PASSWORD) {
+        err.style.display = "none";
+        unlock();
+      } else {
+        err.style.display = "block";
+        passInput.select();
+      }
+    }
+
+    enterBtn.addEventListener("click", checkPassword);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+
+    // Auto-unlock if already unlocked on this device
+    if (localStorage.getItem(UNLOCK_KEY) === "1") {
+      unlock();
+    } else {
+      passInput.focus();
+    }
+
+    // ====== COUNTER (żywy licznik) ======
+    const el = (id) => document.getElementById(id);
+
+    function diffYMDHMS(fromDate, toDate) {
+      // Liczymy kalendarzowo: lata, miesiące, dni + reszta jako czas
+      let start = new Date(fromDate.getTime());
+      let end = new Date(toDate.getTime());
+
+      if (end < start) [start, end] = [end, start];
+
+      let years = end.getFullYear() - start.getFullYear();
+      let months = end.getMonth() - start.getMonth();
+      let days = end.getDate() - start.getDate();
+
+      if (days < 0) {
+        // pożyczamy dni z poprzedniego miesiąca
+        const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0).getDate();
+        days += prevMonth;
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+
+      // Ustalmy "kotwicę" po dodaniu lat/miesięcy/dni, żeby policzyć resztę w ms
+      const anchor = new Date(
+        start.getFullYear() + years,
+        start.getMonth() + months,
+        start.getDate() + days,
+        start.getHours(),
+        start.getMinutes(),
+        start.getSeconds()
+      );
+
+      let ms = end - anchor;
+      const sec = Math.floor(ms / 1000);
+      const hours = Math.floor(sec / 3600);
+      const minutes = Math.floor((sec % 3600) / 60);
+      const seconds = sec % 60;
+
+      return { years, months, days, hours, minutes, seconds };
+    }
+
+    let timer = null;
+    function startCounter() {
+      const tick = () => {
+        const now = new Date();
+        const d = diffYMDHMS(ANNIVERSARY_DATE, now);
+        el("years").textContent = d.years;
+        el("months").textContent = d.months;
+        el("days").textContent = d.days;
+        el("hours").textContent = d.hours;
+        el("minutes").textContent = d.minutes;
+        el("seconds").textContent = d.seconds;
+      };
+      tick();
+      timer = setInterval(tick, 1000);
+    }
+
+    // ====== GALLERY ======
+    function renderGallery() {
+      const g = document.getElementById("gallery");
+      g.innerHTML = "";
+      PHOTOS.forEach((p) => {
+        const wrap = document.createElement("div");
+        wrap.className = "ph";
+        wrap.innerHTML = `
+          <img src="${p.src}" alt="" loading="lazy" />
+          <div class="cap">${p.caption || ""}</div>
+        `;
+        g.appendChild(wrap);
+      });
+    }
+  </script>
+</body>
+</html>
